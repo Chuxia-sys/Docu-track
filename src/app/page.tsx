@@ -83,6 +83,12 @@ export default function Home() {
         throw new Error(data.error || 'Failed to extract data from Excel file')
       }
 
+      console.log('Extraction result:', {
+        totalRecords: data.metadata?.total_records,
+        recordsArrayLength: data.records?.length,
+        sheetsCount: Object.keys(data.sheets || {}).length
+      })
+
       setResult(data)
       toast.success(`Extracted ${data.metadata?.total_records || 0} records from ${data.metadata?.total_sheets || 0} sheets`)
       

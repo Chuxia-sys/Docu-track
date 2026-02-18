@@ -19,6 +19,13 @@ interface DataTableViewerProps {
 }
 
 export function DataTableViewer({ data, headers }: DataTableViewerProps) {
+  console.log('DataTableViewer rendering:', {
+    dataLength: data.length,
+    headersLength: headers.length,
+    firstFewRecords: data.slice(0, 3),
+    lastFewRecords: data.slice(-3)
+  })
+
   const formatValue = (value: any): { display: string; type: string } => {
     if (value === null || value === undefined) {
       return { display: '—', type: 'null' }

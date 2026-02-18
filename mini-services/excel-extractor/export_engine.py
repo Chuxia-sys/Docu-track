@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
 Excel Export Engine
 
@@ -15,6 +16,11 @@ import os
 from datetime import datetime
 from typing import Any, Dict, List
 import traceback
+import io
+
+# Set UTF-8 encoding for stdout to handle Unicode characters on Windows
+if sys.platform == 'win32':
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 def create_excel_from_data(data: Dict[str, Any], selected_sheets: List[str], output_path: str) -> str:
     """Create an Excel file from extracted data"""

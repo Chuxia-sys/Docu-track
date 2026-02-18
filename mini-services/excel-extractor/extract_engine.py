@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
 Multi-Sheet Excel Data Extraction Engine - Optimized Version
 
@@ -19,6 +20,11 @@ import os
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 import traceback
+import io
+
+# Set UTF-8 encoding for stdout to handle Unicode characters on Windows
+if sys.platform == 'win32':
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 # Configuration - No limits, extract all data
 MAX_FORMULA_SCAN = 1000  # Limit formula scanning for performance (formulas only)

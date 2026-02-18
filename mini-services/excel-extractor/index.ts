@@ -2,9 +2,10 @@ import { serve } from "bun";
 import { spawn } from "child_process";
 import { writeFileSync, unlinkSync, existsSync, mkdirSync, readFileSync } from "fs";
 import { join } from "path";
+import { tmpdir } from "os";
 
 const PORT = 3002;
-const UPLOAD_DIR = "/tmp/excel-uploads";
+const UPLOAD_DIR = join(tmpdir(), "excel-uploads");
 
 // Ensure upload directory exists
 if (!existsSync(UPLOAD_DIR)) {
@@ -17,7 +18,7 @@ console.log(`Excel Extraction Service starting on port ${PORT}...`);
 async function runExtraction(filePath: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const scriptPath = join(import.meta.dir, "extract_engine.py");
-    const process = spawn("python3", [scriptPath, filePath], {
+    const process = spawn("c:/PROGRAM FILES/PYTHON314/python.exe", [scriptPath, filePath], {
       timeout: 300000, // 5 minutes
       maxBuffer: 100 * 1024 * 1024, // 100MB buffer
     });
@@ -48,6 +49,10 @@ async function runExtraction(filePath: string): Promise<string> {
       } else if (code === 0) {
         resolve(stdout);
       } else {
+        console.error("Python extraction failed:");
+        console.error("Exit code:", code);
+        console.error("STDERR:", stderr);
+        console.error("STDOUT:", stdout);
         reject(new Error(stderr || `Process exited with code ${code}`));
       }
     });
@@ -64,7 +69,7 @@ async function runExport(jsonFilePath: string, outputPath: string, sheets: strin
   return new Promise((resolve, reject) => {
     const scriptPath = join(import.meta.dir, "export_engine.py");
     const args = [scriptPath, jsonFilePath, outputPath, ...sheets];
-    const process = spawn("python3", args, {
+    const process = spawn("c:/PROGRAM FILES/PYTHON314/python.exe", args, {
       timeout: 120000, // 2 minutes
     });
 
