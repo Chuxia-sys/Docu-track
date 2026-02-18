@@ -1,0 +1,24 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Extraction {
+  id          String   @id @default(cuid())
+  filename    String
+  fileSize    Int
+  status      String   @default("pending") // pending, processing, completed, failed
+  sheetCount  Int      @default(0)
+  recordCount Int      @default(0)
+  result      String?  // JSON string of extraction result
+  error       String?  // Error message if failed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
